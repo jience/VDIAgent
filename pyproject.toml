@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vdiagent"
+version = "0.1.0"
+description = "VDI management agent with IM and web channels"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "langchain",
+    "langgraph",
+    "langchain-anthropic",
+    "langchain-openai",
+    "httpx",
+    "pydantic",
+    "python-dotenv",
+    "fastapi[standard]",
+    "uvicorn",
+    "python-socketio[asyncio_client]>=4,<5",
+    "psycopg[binary]",
+    "langgraph-checkpoint-postgres",
+    "cryptography",
+    "xmltodict",
+    "apscheduler",
+    "prometheus-fastapi-instrumentator",
+    "PyJWT",
+    "lark-oapi",
+    "dingtalk-stream",
+    "wecom-aibot-sdk-python",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "black",
+    "isort",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,66 @@
+services:
+  vdi-db:
+    image: postgres:15-alpine
+    container_name: vdi-db
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-vdiuser}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-vdipass}
+      POSTGRES_DB: ${POSTGRES_DB:-vdiagent}
+    ports:
+      - "5432:5432"
+    volumes:
+      - vdi_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-vdiuser} -d ${POSTGRES_DB:-vdiagent}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  vdi-agent:
+    build: .
+    image: vdi-agent
+    container_name: vdi-agent
+    restart: always
+    depends_on:
+      vdi-db:
+        condition: service_healthy
+    environment:
+      # Application runtime uses a single database connection variable.
+      POSTGRES_URL: postgresql://${POSTGRES_USER:-vdiuser}:${POSTGRES_PASSWORD:-vdipass}@vdi-db:5432/${POSTGRES_DB:-vdiagent}
+      LLM_PROVIDER: ${LLM_PROVIDER}
+      LLM_MODEL: ${LLM_MODEL}
+      LLM_API_KEY: ${LLM_API_KEY}
+      LLM_BASE_URL: ${LLM_BASE_URL}
+      WECOM_BOT_ID: ${WECOM_BOT_ID}
+      WECOM_SECRET: ${WECOM_SECRET}
+      WECOM_CORP_ID: ${WECOM_CORP_ID}
+      WECOM_AGENT_ID: ${WECOM_AGENT_ID}
+      DINGTALK_APP_KEY: ${DINGTALK_APP_KEY}
+      DINGTALK_APP_SECRET: ${DINGTALK_APP_SECRET}
+      DINGTALK_ROBOT_CODE: ${DINGTALK_ROBOT_CODE}
+      LARK_APP_ID: ${LARK_APP_ID}
+      LARK_APP_SECRET: ${LARK_APP_SECRET}
+      ADMIN_IM_USER_ID: ${ADMIN_IM_USER_ID}
+      JWT_SECRET: ${JWT_SECRET}
+      CORS_ORIGINS: ${CORS_ORIGINS}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      LOG_FILE: ${LOG_FILE:-logs/vdiagent.log}
+      LOG_MAX_BYTES: ${LOG_MAX_BYTES:-10485760}
+      LOG_BACKUP_COUNT: ${LOG_BACKUP_COUNT:-5}
+      VDI_BASE_URL: ${VDI_BASE_URL}
+      VDI_AUTH_TOKEN: ${VDI_AUTH_TOKEN}
+      VDI_WS_URL: ${VDI_WS_URL}
+      VDI_TLS_VERIFY: ${VDI_TLS_VERIFY}
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./logs:/app/logs
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/metrics"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  vdi_db_data:
