@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>VDIAgent Demo - Powered by HyperFrames</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js"></script>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --primary-color: #6366f1;
+            --success-color: #10b981;
+            --text-color: #f8fafc;
+            --muted-text: #94a3b8;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* 渲染容器：保持 1080P 比例 */
+        [data-composition-id="root"] {
+            width: 1920px;
+            height: 1080px;
+            position: relative;
+            background-color: var(--bg-color);
+            flex-shrink: 0;
+        }
+
+        /* Scene Layouts */
+        .scene {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            padding: 120px 160px;
+            box-sizing: border-box;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .scene.active {
+            display: flex;
+        }
+
+        /* Scene 1: Intro */
+        #intro-title {
+            font-size: 140px;
+            font-weight: 900;
+            margin: 0;
+            letter-spacing: -4px;
+            background: linear-gradient(135deg, #fff 0%, var(--primary-color) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        #intro-subtitle {
+            font-size: 48px;
+            color: var(--muted-text);
+            margin-top: 20px;
+        }
+
+        /* Scene 2: Capabilities */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .feature-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 6px solid var(--primary-color);
+            padding: 30px;
+            border-radius: 4px;
+        }
+
+        .feature-item h3 {
+            font-size: 42px;
+            margin: 0 0 10px 0;
+        }
+
+        .feature-item p {
+            font-size: 28px;
+            color: var(--muted-text);
+            margin: 0;
+        }
+
+        /* Scene 3: Approval */
+        .mock-card {
+            width: 800px;
+            background: #1e293b;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            align-self: center;
+        }
+
+        .card-header {
+            padding: 24px 32px;
+            font-size: 32px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: background-color 0.5s;
+        }
+
+        .header-pending { background: #3b82f6; }
+        .header-success { background: #10b981; }
+
+        .card-body {
+            padding: 40px 32px;
+            font-size: 28px;
+            line-height: 1.6;
+        }
+
+        .card-footer {
+            padding: 24px 32px;
+            background: #0f172a;
+            display: flex;
+            gap: 20px;
+            overflow: hidden;
+        }
+
+        .btn {
+            padding: 12px 40px;
+            border-radius: 6px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .btn-approve { background: var(--success-color); color: white; }
+        .btn-reject { background: #ef4444; color: white; }
+
+        /* Background Glow Decoratives */
+        .glow {
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(15, 23, 42, 0) 70%);
+            filter: blur(80px);
+            z-index: -1;
+        }
+
+        #glow-1 { top: -200px; right: -200px; }
+        #glow-2 { bottom: -300px; left: -200px; }
+
+        /* 预览播放按钮 (仅浏览器直接打开时显示) */
+        #play-hint {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            z-index: 100;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="play-hint">点击屏幕开始演示</div>
+    
+    <div data-composition-id="root" id="render-root">
+        <div id="glow-1" class="glow"></div>
+        <div id="glow-2" class="glow"></div>
+
+        <!-- Scene 1: Intro -->
+        <div id="scene-intro" class="scene active">
+            <h1 id="intro-title">VDIAgent</h1>
+            <p id="intro-subtitle">AI 驱动的企业级云桌面管理门户</p>
+        </div>
+
+        <!-- Scene 2: Features -->
+        <div id="scene-features" class="scene">
+            <h2 style="font-size: 64px; margin-bottom: 60px;">核心业务能力</h2>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <h3>🔍 全栈巡检</h3>
+                    <p>实时监控集群、宿主机及存储健康度</p>
+                </div>
+                <div class="feature-item">
+                    <h3>🛠️ 自动置备</h3>
+                    <p>基于模板秒级创建大规模云桌面</p>
+                </div>
+                <div class="feature-item">
+                    <h3>👥 快速分发</h3>
+                    <p>智能执行人机绑定，分发一键触达</p>
+                </div>
+                <div class="feature-item">
+                    <h3>🛡️ 安全审批</h3>
+                    <p>IM 渠道联动，关键操作闭环审计</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scene 3: Approval Demo -->
+        <div id="scene-approval" class="scene">
+            <h2 style="font-size: 64px; margin-bottom: 60px; text-align: center;">异步卡片更新机制</h2>
+            <div class="mock-card" id="approval-card">
+                <div id="card-header" class="card-header header-pending">🛡️ VDI 操作审批待处理</div>
+                <div class="card-body">
+                    <p id="card-content">
+                        <strong>事件</strong>: 云桌面重启<br>
+                        <strong>流程ID</strong>: <code>workflow-9527</code><br>
+                        <strong>请求人</strong>: <code>System_Admin</code>
+                    </p>
+                </div>
+                <div id="card-footer" class="card-footer">
+                    <div class="btn btn-approve">同意</div>
+                    <div class="btn btn-reject">拒绝</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scene 4: Final -->
+        <div id="scene-final" class="scene">
+            <h1 style="font-size: 96px; text-align: center;">立刻体验 AI 运维</h1>
+            <p style="font-size: 42px; text-align: center; color: var(--primary-color);">Elevate Your Infrastructure with AI</p>
+        </div>
+
+        <script>
+            // --- 适配浏览器窗口缩放 ---
+            function fitScreen() {
+                const root = document.getElementById('render-root');
+                const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+                root.style.transform = `scale(${scale})`;
+            }
+            window.addEventListener('resize', fitScreen);
+            fitScreen();
+
+            window.__timelines = window.__timelines || {};
+            const tl = gsap.timeline({ paused: true });
+
+            // Scene 1: Intro Animations
+            tl.from("#intro-title", { y: 100, opacity: 0, duration: 1.5, ease: "expo.out" }, 0.5);
+            tl.from("#intro-subtitle", { y: 50, opacity: 0, duration: 1.2, ease: "power3.out" }, 1.0);
+
+            // Transition 1
+            tl.set("#scene-intro", { display: "none" }, 4);
+            tl.set("#scene-features", { display: "flex" }, 4);
+
+            // Scene 2: Features Animations
+            tl.from("#scene-features h2", { x: -100, opacity: 0, duration: 1, ease: "power4.out" }, 4.2);
+            tl.from(".feature-item", { 
+                scale: 0.8, 
+                opacity: 0, 
+                duration: 0.8, 
+                stagger: 0.2, 
+                ease: "back.out(1.7)" 
+            }, 4.5);
+
+            // Transition 2
+            tl.set("#scene-features", { display: "none" }, 10);
+            tl.set("#scene-approval", { display: "flex" }, 10);
+
+            // Scene 3: Approval Interaction Demo
+            tl.from("#scene-approval h2", { y: -50, opacity: 0, duration: 1 }, 10.2);
+            tl.from("#approval-card", { scale: 0.9, opacity: 0, y: 100, duration: 1.2, ease: "expo.out" }, 10.5);
+            
+            // --- The "Patch" Update Magic ---
+            tl.to("#card-footer", { opacity: 0, height: 0, duration: 0.5, ease: "power2.in" }, 12.5);
+            tl.to("#card-header", { backgroundColor: "#10b981", duration: 0.5 }, 12.5);
+            tl.set("#card-header", { innerText: "✅ VDI 审批已批准" }, 13.0);
+            tl.set("#card-content", { innerHTML: "<strong>流程ID</strong>: <code>workflow-9527</code><br><strong>处理结果</strong>: 已批准<br><strong>处理人</strong>: <code>Admin_01</code><br><strong>当前状态</strong>: 平台同步完成" }, 13.0);
+            tl.from("#card-content", { filter: "blur(10px)", duration: 0.5 }, 13.0);
+
+            // Transition 3
+            tl.set("#scene-approval", { display: "none" }, 16);
+            tl.set("#scene-final", { display: "flex" }, 16);
+
+            // Scene 4: Final Animations
+            tl.from("#scene-final h1", { scale: 1.5, opacity: 0, duration: 1.5, ease: "power4.out" }, 16.5);
+            tl.from("#scene-final p", { y: 30, opacity: 0, duration: 1, ease: "power2.out" }, 17.5);
+
+            // Register timeline for renderer
+            window.__timelines["root"] = tl;
+
+            // --- 自动预览脚本 ---
+            // 如果不在 hyperframes 渲染环境中，则自动播放并循环
+            if (!window.window.location.search.includes('studio')) {
+                const hint = document.getElementById('play-hint');
+                hint.style.display = 'block';
+                document.body.onclick = () => {
+                    hint.style.display = 'none';
+                    tl.play();
+                };
+                // 也可以设置 1 秒后自动尝试播放
+                setTimeout(() => {
+                    tl.play();
+                    hint.style.display = 'none';
+                }, 1000);
+                
+                tl.eventCallback("onComplete", () => {
+                    setTimeout(() => tl.restart(), 2000); // 结束后停 2 秒自动重启
+                });
+            }
+        </script>
+    </div>
+</body>
+</html>

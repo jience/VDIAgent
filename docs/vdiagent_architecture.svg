@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 700">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4B5563" />
+    </marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.1" />
+    </filter>
+  </defs>
+  <rect width="100%" height="100%" fill="#ffffff" />
+  <text x="480" y="40" text-anchor="middle" font-size="24" font-weight="bold" fill="#111827">VDIAgent 技术架构与演示全景图</text>
+  <rect x="40" y="80" width="880" height="120" rx="12" fill="#F3F4F6" stroke="#E5E7EB" stroke-dasharray="5,5" />
+  <text x="55" y="105" font-size="14" font-weight="bold" fill="#6B7280">用户交互层 (User Interface)</text>
+  <rect x="180" y="115" width="160" height="60" rx="8" fill="#ffffff" stroke="#2563EB" stroke-width="2" filter="url(#shadow)" />
+  <text x="260" y="145" text-anchor="middle" font-size="14" fill="#1E40AF">Web Studio</text>
+  <text x="260" y="162" text-anchor="middle" font-size="11" fill="#60A5FA">React + Tailwind</text>
+  <rect x="400" y="115" width="160" height="60" rx="8" fill="#ffffff" stroke="#10B981" stroke-width="2" filter="url(#shadow)" />
+  <text x="480" y="145" text-anchor="middle" font-size="14" fill="#065F46">飞书 / 钉钉 / 企微</text>
+  <text x="480" y="162" text-anchor="middle" font-size="11" fill="#34D399">IM 交互卡片</text>
+  <rect x="620" y="115" width="160" height="60" rx="8" fill="#ffffff" stroke="#F59E0B" stroke-width="2" filter="url(#shadow)" />
+  <text x="700" y="145" text-anchor="middle" font-size="14" fill="#92400E">语音 / 文字输入</text>
+  <text x="700" y="162" text-anchor="middle" font-size="11" fill="#FBBF24">多模态感知</text>
+  <rect x="40" y="240" width="880" height="180" rx="12" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1" />
+  <text x="55" y="265" font-size="14" font-weight="bold" fill="#4338CA">AI Agent 引擎层 (Logic Engine)</text>
+  <rect x="80" y="290" width="180" height="100" rx="8" fill="#ffffff" stroke="#4338CA" stroke-width="2" filter="url(#shadow)" />
+  <text x="170" y="325" text-anchor="middle" font-size="14" font-weight="bold" fill="#4338CA">Unified Gateway</text>
+  <text x="170" y="350" text-anchor="middle" font-size="11" fill="#6366F1">事件分发与消息转换</text>
+  <text x="170" y="370" text-anchor="middle" font-size="11" fill="#6366F1">异步卡片更新 (Patch)</text>
+  <rect x="300" y="290" width="220" height="100" rx="8" fill="#ffffff" stroke="#7C3AED" stroke-width="2" filter="url(#shadow)" />
+  <text x="410" y="325" text-anchor="middle" font-size="14" font-weight="bold" fill="#6D28D9">LangGraph Orchestrator</text>
+  <text x="410" y="350" text-anchor="middle" font-size="11" fill="#8B5CF6">任务编排 / 状态管理</text>
+  <text x="410" y="370" text-anchor="middle" font-size="11" fill="#8B5CF6">审批中断 (Interrupt)</text>
+  <rect x="560" y="290" width="180" height="100" rx="8" fill="#ffffff" stroke="#DB2777" stroke-width="2" filter="url(#shadow)" />
+  <text x="650" y="325" text-anchor="middle" font-size="14" font-weight="bold" fill="#9D174D">VDI Toolset</text>
+  <text x="650" y="350" text-anchor="middle" font-size="11" fill="#EC4899">巡检 / 重启 / 绑定</text>
+  <text x="650" y="370" text-anchor="middle" font-size="11" fill="#EC4899">自动置备 (Provisioning)</text>
+  <rect x="780" y="290" width="120" height="100" rx="8" fill="#ffffff" stroke="#059669" stroke-width="2" filter="url(#shadow)" />
+  <text x="840" y="335" text-anchor="middle" font-size="14" font-weight="bold" fill="#047857">Memory</text>
+  <text x="840" y="360" text-anchor="middle" font-size="11" fill="#10B981">PostgreSQL</text>
+  <rect x="40" y="460" width="880" height="100" rx="12" fill="#FDF2F8" stroke="#FCE7F3" />
+  <text x="55" y="485" font-size="14" font-weight="bold" fill="#9D174D">底层资源层 (Resource Layer)</text>
+  <rect x="300" y="490" width="360" height="50" rx="8" fill="#ffffff" stroke="#9D174D" stroke-width="2" filter="url(#shadow)" />
+  <text x="480" y="520" text-anchor="middle" font-size="14" fill="#BE185D">VDI API Server (resourceId / taskId)</text>
+  <path d="M 260 200 L 260 230" stroke="#4B5563" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 480 200 L 480 230" stroke="#4B5563" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 650 420 L 650 450" stroke="#4B5563" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 410 420 L 410 480" stroke="#4B5563" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 300 515 L 170 515 L 170 400" stroke="#6B7280" stroke-dasharray="4,4" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="180" y="460" font-size="11" fill="#4B5563">事件推送 (Notify)</text>
+  <rect x="40" y="600" width="880" height="60" rx="8" fill="#F9FAFB" stroke="#F3F4F6" />
+  <text x="60" y="635" font-size="12" fill="#374151">● 重构优化: Pydantic Settings 配置 / 统一异常处理 / 模块化结构</text>
+  <text x="500" y="635" font-size="12" fill="#374151">● 演示亮点: 卡片原地更新 / 智能巡检报告 / 多模态交互</text>
+</svg>
