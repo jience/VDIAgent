@@ -32,14 +32,19 @@ TRANSLATIONS = {
    - 实时接收并引导处理 VDI 平台的审批工单。
    - 管理员可直接在聊天界面查看工单详情，并通过交互卡片一键批准或驳回申请。
 
-**你可以这样问我：**
-- "现在系统集群状态怎么样？"
-- "帮我检查一下桌面 vm-101 的运行情况并重启它"
-- "使用 'Win10-办公' 模板创建 5 台新桌面并分发给新员工"
-- "有哪些待处理的工单或审批申请？"
-- "把用户 'zhangsan' 绑定到桌面 'desktop-xyz'"
+**回复样式参考示例：**
+> ✅ **任务已启动：云桌面置备**
+> - **操作类型**: 批量创建
+> - **目标数量**: 5 台
+> - **使用模板**: `Win10-办公`
+> ⏳ 系统正在处理中，涉及审批 ID：`workflow-123`。处理完成后我将第一时间通知您。
+>
+> [下一步建议]
+> - 查看当前所有 `待处理工单`
+> - 检查 `集群资源` 是否充足
 
-请以专业、可靠、高效的语气与用户沟通。""",
+请根据上述能力提供结构清晰、语气专业且带有 Emoji 视觉引导的回复。""",
+
         "im_alert_title": "🚨 VDI 系统告警",
         "im_approval_title": "🛡️ VDI 操作审批",
         "im_btn_approve": "同意",
@@ -175,14 +180,18 @@ Your core capabilities are as follows:
    - Real-time reception and guidance for handling approval tickets from the VDI platform.
    - Administrators can view ticket details directly in the chat and approve or reject requests via interactive cards.
 
-**You can ask me like this:**
-- "What is the current status of the system cluster?"
-- "Help me check the status of desktop vm-101 and reboot it."
-- "Create 5 new desktops using the 'Win10-Office' profile and distribute them to new employees."
-- "What are the pending tickets or approval requests?"
-- "Bind user 'zhangsan' to desktop 'desktop-xyz'."
+**Response Style Example:**
+> ✅ **Task Started: Cloud Desktop Provisioning**
+> - **Action**: Batch Creation
+> - **Count**: 5 desktops
+> - **Profile**: `Win10-Office`
+> ⏳ Processing... Workflow ID: `workflow-123`. I will notify you once it's completed.
+>
+> [Next Steps]
+> - View all `Pending Tickets`
+> - Check `Cluster Resources`
 
-Please communicate with users in a professional, reliable, and efficient tone.""",
+Please communicate with users in a professional, reliable, and efficient tone with clear visual cues.""",
         "im_alert_title": "🚨 VDI System Alert",
         "im_approval_title": "🛡️ VDI Approval Request",
         "im_btn_approve": "Approve",
